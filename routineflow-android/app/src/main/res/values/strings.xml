@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">RoutineFlow</string>
+    <string name="routines_title">My Routines</string>
+    <string name="empty_state_title">No routines yet</string>
+    <string name="empty_state_body">Build your first routine, or start from a sample to see how it works.</string>
+    <string name="add_sample_routine">Add sample morning routine</string>
+    <string name="new_routine">New routine</string>
+    <string name="routine_name_label">Routine name</string>
+    <string name="add_step">Add step</string>
+    <string name="save_routine">Save routine</string>
+    <string name="step_name_label">Step</string>
+    <string name="minutes_label">Min</string>
+    <string name="delete_routine">Delete routine</string>
+    <string name="start_routine">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="skip_step">Skip</string>
+    <string name="routine_done_title">Routine complete!</string>
+    <string name="routine_done_body">Every finished routine counts. See you next time.</string>
+    <string name="back_to_routines">Back to routines</string>
+</resources>
