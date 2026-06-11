@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">DoseMate</string>
+
+    <!-- Today screen -->
+    <string name="today_title">Today</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_meds">My medicines</string>
+    <string name="empty_today_title">No medicines yet</string>
+    <string name="empty_today_body">Add your medicines and DoseMate will remind you at the right time, every day.</string>
+    <string name="add_medicine">Add medicine</string>
+    <string name="mark_taken">Taken</string>
+    <string name="mark_skipped">Skip</string>
+    <string name="status_taken">✓ Taken</string>
+    <string name="status_skipped">Skipped</string>
+    <string name="tap_to_undo">Tap to undo</string>
+    <string name="due_now">Time to take</string>
+    <string name="adherence_week">%1$d of %2$d doses taken in the last 7 days</string>
+    <string name="share_today">Share today with family</string>
+    <string name="share_subject">Today\'s medicines</string>
+    <string name="share_header">%1$s — medicines for %2$s:</string>
+    <string name="share_line_taken">✓ %1$s %2$s — taken</string>
+    <string name="share_line_skipped">✗ %1$s %2$s — skipped</string>
+    <string name="share_line_pending">⏳ %1$s %2$s — not yet</string>
+    <string name="enable_notifications_title">Turn on reminders</string>
+    <string name="enable_notifications_body">DoseMate needs permission to remind you when it\'s time for your medicine.</string>
+    <string name="enable_notifications_action">Allow</string>
+    <string name="enable_exact_alarm_title">Remind at the exact time</string>
+    <string name="enable_exact_alarm_body">Without this, reminders may arrive a little late. Tap to allow exact-time reminders.</string>
+    <string name="enable_exact_alarm_action">Open settings</string>
+
+    <!-- Medicine list -->
+    <string name="meds_title">My medicines</string>
+    <string name="empty_meds_title">Nothing here yet</string>
+    <string name="empty_meds_body">Tap the big + button to add your first medicine.</string>
+    <string name="edit_medicine">Edit medicine</string>
+    <string name="delete_medicine">Delete medicine</string>
+    <string name="delete_med_confirm_title">Delete medicine?</string>
+    <string name="delete_med_confirm_body">"“%1$s” and its history will be removed. This can\'t be undone."</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="times_per_day">%1$d× per day</string>
+
+    <!-- Editor -->
+    <string name="new_medicine">New medicine</string>
+    <string name="med_name_label">Medicine name</string>
+    <string name="med_dosage_label">Dose (e.g. 1 tablet, 500 mg)</string>
+    <string name="reminder_times">Reminder times</string>
+    <string name="add_time">Add time</string>
+    <string name="remove_time">Remove time</string>
+    <string name="save_medicine">Save medicine</string>
+    <string name="time_picker_confirm">OK</string>
+    <string name="back">Back</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Medicine reminders</string>
+    <string name="notification_channel_desc">Reminds you when it\'s time to take a medicine.</string>
+    <string name="notification_title">Time for %1$s</string>
+    <string name="notification_text">%1$s · %2$s</string>
+</resources>
