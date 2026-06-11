@@ -1,0 +1,154 @@
+<resources>
+    <string name="app_name">मेरा पंचांग</string>
+    <string name="tab_today">आज</string>
+    <string name="tab_festivals">त्योहार</string>
+    <string name="today_title">पंचांग</string>
+    <string name="festivals_title">त्योहार</string>
+    <string name="change_city">शहर बदलें</string>
+    <string name="tithi_label">तिथि</string>
+    <string name="nakshatra_label">नक्षत्र</string>
+    <string name="yoga_label">योग</string>
+    <string name="karana_label">करण</string>
+    <string name="moon_label">चंद्रमा</string>
+    <string name="sunrise_label">सूर्योदय</string>
+    <string name="sunset_label">सूर्यास्त</string>
+    <string name="shukla_paksha">शुक्ल पक्ष</string>
+    <string name="krishna_paksha">कृष्ण पक्ष</string>
+    <string name="till_format">%1$s तक</string>
+    <string name="share_today">पंचांग साझा करें</string>
+    <string name="share_festival">साझा करें</string>
+    <string name="share_festival_text">🪔 %1$s — %2$s (%3$s)</string>
+    <string name="today_chip">आज</string>
+    <string name="tomorrow_chip">कल</string>
+    <string name="in_days">%1$d दिन बाद</string>
+    <string name="approx_note">तिथियाँ खगोलीय गणना (उदया तिथि, लाहिरी अयनांश) पर आधारित हैं और क्षेत्रीय परंपराओं से एक दिन भिन्न हो सकती हैं।</string>
+
+    <string name="festival_makar_sankranti">मकर संक्रांति</string>
+    <string name="festival_vasant_panchami">वसंत पंचमी</string>
+    <string name="festival_maha_shivaratri">महाशिवरात्रि</string>
+    <string name="festival_holi">होली</string>
+    <string name="festival_ram_navami">राम नवमी</string>
+    <string name="festival_hanuman_jayanti">हनुमान जयंती</string>
+    <string name="festival_akshaya_tritiya">अक्षय तृतीया</string>
+    <string name="festival_guru_purnima">गुरु पूर्णिमा</string>
+    <string name="festival_raksha_bandhan">रक्षाबंधन</string>
+    <string name="festival_janmashtami">कृष्ण जन्माष्टमी</string>
+    <string name="festival_ganesh_chaturthi">गणेश चतुर्थी</string>
+    <string name="festival_navratri_begin">नवरात्रि प्रारंभ</string>
+    <string name="festival_dussehra">दशहरा</string>
+    <string name="festival_sharad_purnima">शरद पूर्णिमा</string>
+    <string name="festival_karwa_chauth">करवा चौथ</string>
+    <string name="festival_dhanteras">धनतेरस</string>
+    <string name="festival_diwali">दिवाली</string>
+    <string name="festival_bhai_dooj">भाई दूज</string>
+    <string name="festival_chhath_puja">छठ पूजा</string>
+    <string name="festival_guru_nanak_jayanti">गुरु नानक जयंती</string>
+    <string name="festival_unknown">त्योहार</string>
+
+    <string-array name="tithi_names">
+        <item>शुक्ल प्रतिपदा</item>
+        <item>शुक्ल द्वितीया</item>
+        <item>शुक्ल तृतीया</item>
+        <item>शुक्ल चतुर्थी</item>
+        <item>शुक्ल पंचमी</item>
+        <item>शुक्ल षष्ठी</item>
+        <item>शुक्ल सप्तमी</item>
+        <item>शुक्ल अष्टमी</item>
+        <item>शुक्ल नवमी</item>
+        <item>शुक्ल दशमी</item>
+        <item>शुक्ल एकादशी</item>
+        <item>शुक्ल द्वादशी</item>
+        <item>शुक्ल त्रयोदशी</item>
+        <item>शुक्ल चतुर्दशी</item>
+        <item>पूर्णिमा</item>
+        <item>कृष्ण प्रतिपदा</item>
+        <item>कृष्ण द्वितीया</item>
+        <item>कृष्ण तृतीया</item>
+        <item>कृष्ण चतुर्थी</item>
+        <item>कृष्ण पंचमी</item>
+        <item>कृष्ण षष्ठी</item>
+        <item>कृष्ण सप्तमी</item>
+        <item>कृष्ण अष्टमी</item>
+        <item>कृष्ण नवमी</item>
+        <item>कृष्ण दशमी</item>
+        <item>कृष्ण एकादशी</item>
+        <item>कृष्ण द्वादशी</item>
+        <item>कृष्ण त्रयोदशी</item>
+        <item>कृष्ण चतुर्दशी</item>
+        <item>अमावस्या</item>
+    </string-array>
+
+    <string-array name="nakshatra_names">
+        <item>अश्विनी</item>
+        <item>भरणी</item>
+        <item>कृत्तिका</item>
+        <item>रोहिणी</item>
+        <item>मृगशिरा</item>
+        <item>आर्द्रा</item>
+        <item>पुनर्वसु</item>
+        <item>पुष्य</item>
+        <item>आश्लेषा</item>
+        <item>मघा</item>
+        <item>पूर्वा फाल्गुनी</item>
+        <item>उत्तरा फाल्गुनी</item>
+        <item>हस्त</item>
+        <item>चित्रा</item>
+        <item>स्वाती</item>
+        <item>विशाखा</item>
+        <item>अनुराधा</item>
+        <item>ज्येष्ठा</item>
+        <item>मूल</item>
+        <item>पूर्वाषाढ़ा</item>
+        <item>उत्तराषाढ़ा</item>
+        <item>श्रवण</item>
+        <item>धनिष्ठा</item>
+        <item>शतभिषा</item>
+        <item>पूर्व भाद्रपद</item>
+        <item>उत्तर भाद्रपद</item>
+        <item>रेवती</item>
+    </string-array>
+
+    <string-array name="yoga_names">
+        <item>विष्कम्भ</item>
+        <item>प्रीति</item>
+        <item>आयुष्मान</item>
+        <item>सौभाग्य</item>
+        <item>शोभन</item>
+        <item>अतिगण्ड</item>
+        <item>सुकर्मा</item>
+        <item>धृति</item>
+        <item>शूल</item>
+        <item>गण्ड</item>
+        <item>वृद्धि</item>
+        <item>ध्रुव</item>
+        <item>व्याघात</item>
+        <item>हर्षण</item>
+        <item>वज्र</item>
+        <item>सिद्धि</item>
+        <item>व्यतीपात</item>
+        <item>वरीयान</item>
+        <item>परिघ</item>
+        <item>शिव</item>
+        <item>सिद्ध</item>
+        <item>साध्य</item>
+        <item>शुभ</item>
+        <item>शुक्ल</item>
+        <item>ब्रह्म</item>
+        <item>इन्द्र</item>
+        <item>वैधृति</item>
+    </string-array>
+
+    <string-array name="karana_names">
+        <item>बव</item>
+        <item>बालव</item>
+        <item>कौलव</item>
+        <item>तैतिल</item>
+        <item>गर</item>
+        <item>वणिज</item>
+        <item>विष्टि</item>
+        <item>शकुनि</item>
+        <item>चतुष्पद</item>
+        <item>नाग</item>
+        <item>किंस्तुघ्न</item>
+    </string-array>
+</resources>

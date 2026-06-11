@@ -1,0 +1,154 @@
+<resources>
+    <string name="app_name">Mera Panchang</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_festivals">Festivals</string>
+    <string name="today_title">Panchang</string>
+    <string name="festivals_title">Festivals</string>
+    <string name="change_city">Change city</string>
+    <string name="tithi_label">Tithi</string>
+    <string name="nakshatra_label">Nakshatra</string>
+    <string name="yoga_label">Yoga</string>
+    <string name="karana_label">Karana</string>
+    <string name="moon_label">Moon</string>
+    <string name="sunrise_label">Sunrise</string>
+    <string name="sunset_label">Sunset</string>
+    <string name="shukla_paksha">Shukla Paksha</string>
+    <string name="krishna_paksha">Krishna Paksha</string>
+    <string name="till_format">till %1$s</string>
+    <string name="share_today">Share panchang</string>
+    <string name="share_festival">Share</string>
+    <string name="share_festival_text">🪔 %1$s — %2$s (%3$s)</string>
+    <string name="today_chip">Today</string>
+    <string name="tomorrow_chip">Tomorrow</string>
+    <string name="in_days">in %1$d days</string>
+    <string name="approx_note">Dates are computed astronomically (udaya tithi, Lahiri ayanamsa) and can differ by a day from regional conventions.</string>
+
+    <string name="festival_makar_sankranti">Makar Sankranti</string>
+    <string name="festival_vasant_panchami">Vasant Panchami</string>
+    <string name="festival_maha_shivaratri">Maha Shivaratri</string>
+    <string name="festival_holi">Holi</string>
+    <string name="festival_ram_navami">Ram Navami</string>
+    <string name="festival_hanuman_jayanti">Hanuman Jayanti</string>
+    <string name="festival_akshaya_tritiya">Akshaya Tritiya</string>
+    <string name="festival_guru_purnima">Guru Purnima</string>
+    <string name="festival_raksha_bandhan">Raksha Bandhan</string>
+    <string name="festival_janmashtami">Krishna Janmashtami</string>
+    <string name="festival_ganesh_chaturthi">Ganesh Chaturthi</string>
+    <string name="festival_navratri_begin">Navratri begins</string>
+    <string name="festival_dussehra">Dussehra</string>
+    <string name="festival_sharad_purnima">Sharad Purnima</string>
+    <string name="festival_karwa_chauth">Karwa Chauth</string>
+    <string name="festival_dhanteras">Dhanteras</string>
+    <string name="festival_diwali">Diwali</string>
+    <string name="festival_bhai_dooj">Bhai Dooj</string>
+    <string name="festival_chhath_puja">Chhath Puja</string>
+    <string name="festival_guru_nanak_jayanti">Guru Nanak Jayanti</string>
+    <string name="festival_unknown">Festival</string>
+
+    <string-array name="tithi_names">
+        <item>Shukla Pratipada</item>
+        <item>Shukla Dwitiya</item>
+        <item>Shukla Tritiya</item>
+        <item>Shukla Chaturthi</item>
+        <item>Shukla Panchami</item>
+        <item>Shukla Shashthi</item>
+        <item>Shukla Saptami</item>
+        <item>Shukla Ashtami</item>
+        <item>Shukla Navami</item>
+        <item>Shukla Dashami</item>
+        <item>Shukla Ekadashi</item>
+        <item>Shukla Dwadashi</item>
+        <item>Shukla Trayodashi</item>
+        <item>Shukla Chaturdashi</item>
+        <item>Purnima</item>
+        <item>Krishna Pratipada</item>
+        <item>Krishna Dwitiya</item>
+        <item>Krishna Tritiya</item>
+        <item>Krishna Chaturthi</item>
+        <item>Krishna Panchami</item>
+        <item>Krishna Shashthi</item>
+        <item>Krishna Saptami</item>
+        <item>Krishna Ashtami</item>
+        <item>Krishna Navami</item>
+        <item>Krishna Dashami</item>
+        <item>Krishna Ekadashi</item>
+        <item>Krishna Dwadashi</item>
+        <item>Krishna Trayodashi</item>
+        <item>Krishna Chaturdashi</item>
+        <item>Amavasya</item>
+    </string-array>
+
+    <string-array name="nakshatra_names">
+        <item>Ashwini</item>
+        <item>Bharani</item>
+        <item>Krittika</item>
+        <item>Rohini</item>
+        <item>Mrigashira</item>
+        <item>Ardra</item>
+        <item>Punarvasu</item>
+        <item>Pushya</item>
+        <item>Ashlesha</item>
+        <item>Magha</item>
+        <item>Purva Phalguni</item>
+        <item>Uttara Phalguni</item>
+        <item>Hasta</item>
+        <item>Chitra</item>
+        <item>Swati</item>
+        <item>Vishakha</item>
+        <item>Anuradha</item>
+        <item>Jyeshtha</item>
+        <item>Mula</item>
+        <item>Purva Ashadha</item>
+        <item>Uttara Ashadha</item>
+        <item>Shravana</item>
+        <item>Dhanishta</item>
+        <item>Shatabhisha</item>
+        <item>Purva Bhadrapada</item>
+        <item>Uttara Bhadrapada</item>
+        <item>Revati</item>
+    </string-array>
+
+    <string-array name="yoga_names">
+        <item>Vishkambha</item>
+        <item>Priti</item>
+        <item>Ayushman</item>
+        <item>Saubhagya</item>
+        <item>Shobhana</item>
+        <item>Atiganda</item>
+        <item>Sukarma</item>
+        <item>Dhriti</item>
+        <item>Shula</item>
+        <item>Ganda</item>
+        <item>Vriddhi</item>
+        <item>Dhruva</item>
+        <item>Vyaghata</item>
+        <item>Harshana</item>
+        <item>Vajra</item>
+        <item>Siddhi</item>
+        <item>Vyatipata</item>
+        <item>Variyana</item>
+        <item>Parigha</item>
+        <item>Shiva</item>
+        <item>Siddha</item>
+        <item>Sadhya</item>
+        <item>Shubha</item>
+        <item>Shukla</item>
+        <item>Brahma</item>
+        <item>Indra</item>
+        <item>Vaidhriti</item>
+    </string-array>
+
+    <string-array name="karana_names">
+        <item>Bava</item>
+        <item>Balava</item>
+        <item>Kaulava</item>
+        <item>Taitila</item>
+        <item>Garaja</item>
+        <item>Vanija</item>
+        <item>Vishti</item>
+        <item>Shakuni</item>
+        <item>Chatushpada</item>
+        <item>Naga</item>
+        <item>Kimstughna</item>
+    </string-array>
+</resources>
