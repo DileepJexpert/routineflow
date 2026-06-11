@@ -1,5 +1,11 @@
 package com.routineflow.app.ui.player
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -27,6 +34,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,13 +44,25 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.routineflow.app.R
+import com.routineflow.app.timer.PlayerUiState
+import com.routineflow.app.timer.RoutineTimerService
+import com.routineflow.app.timer.formatSeconds
 import com.routineflow.app.ui.AppViewModelProvider
+
+private val WarningAmber = Color(0xFFF59E0B)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,6 +71,50 @@ fun RoutinePlayerScreen(
     viewModel: RoutinePlayerViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val view = LocalView.current
+    val haptics = LocalHapticFeedback.current
+
+    // The visual timer is the whole point — never let the screen sleep on it.
+    DisposableEffect(Unit) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    val isRunning = state != null && state?.isFinished == false
+    LaunchedEffect(isRunning) {
+        if (isRunning) {
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, RoutineTimerService::class.java)
+            )
+        }
+    }
+
+    val stepIndex = state?.currentStepIndex
+    LaunchedEffect(stepIndex) {
+        if (stepIndex != null && stepIndex > 0) {
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        }
+    }
+    val isFinished = state?.isFinished == true
+    LaunchedEffect(isFinished) {
+        if (isFinished) {
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -57,7 +122,23 @@ fun RoutinePlayerScreen(
                 title = { Text(state?.routineName ?: "") },
                 navigationIcon = {
                     IconButton(onClick = onExit) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back)
+                        )
+                    }
+                },
+                actions = {
+                    if (isRunning) {
+                        IconButton(onClick = {
+                            viewModel.endSession()
+                            onExit()
+                        }) {
+                            Icon(
+                                Icons.Default.Stop,
+                                contentDescription = stringResource(R.string.end_routine)
+                            )
+                        }
                     }
                 }
             )
@@ -73,7 +154,10 @@ fun RoutinePlayerScreen(
             ) { CircularProgressIndicator() }
 
             current.isFinished -> FinishedContent(
-                onExit = onExit,
+                onDone = {
+                    viewModel.endSession()
+                    onExit()
+                },
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
@@ -104,15 +188,42 @@ private fun PlayerContent(
         verticalArrangement = Arrangement.SpaceEvenly
     ) {
         Text(
-            "Step ${state.currentStepIndex + 1} of ${state.steps.size}",
+            stringResource(R.string.step_progress, state.currentStepIndex + 1, state.steps.size),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        ShrinkingTimer(
-            fraction = state.remainingFraction,
-            remainingSeconds = state.remainingSeconds
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            val timerDescription = stringResource(
+                R.string.timer_content_desc,
+                state.currentStep?.name.orEmpty(),
+                formatSeconds(state.remainingSeconds)
+            )
+            ShrinkingTimer(
+                fraction = state.remainingFraction,
+                remainingSeconds = state.remainingSeconds,
+                modifier = Modifier.clearAndSetSemantics {
+                    contentDescription = timerDescription
+                }
+            )
+            // Fixed-height slot so the layout doesn't jump when a cue appears.
+            Box(Modifier.height(28.dp), contentAlignment = Alignment.Center) {
+                when {
+                    state.isPaused -> Text(
+                        stringResource(R.string.paused_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    // Text cue alongside the amber arc: "almost done" must not
+                    // rely on color alone.
+                    state.remainingFraction < 0.2f -> Text(
+                        stringResource(R.string.almost_done),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = WarningAmber
+                    )
+                }
+            }
+        }
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -123,7 +234,7 @@ private fun PlayerContent(
             Spacer(Modifier.height(8.dp))
             state.nextStep?.let {
                 Text(
-                    "Next: ${it.name}",
+                    stringResource(R.string.next_step, it.name),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -151,17 +262,20 @@ private fun PlayerContent(
 
 /**
  * The core time-blindness aid: time remaining is shown as a shrinking arc,
- * not just digits — "how much is left" is visible at a glance from across a room.
- * Turns amber when under 20% remains.
+ * not just digits — "how much is left" is visible at a glance from across a
+ * room. Turns amber when under 20% remains.
  */
 @Composable
-private fun ShrinkingTimer(fraction: Float, remainingSeconds: Int) {
+private fun ShrinkingTimer(
+    fraction: Float,
+    remainingSeconds: Int,
+    modifier: Modifier = Modifier
+) {
     val primary = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.surfaceVariant
-    val warning = Color(0xFFF59E0B)
-    val arcColor = if (fraction < 0.2f) warning else primary
+    val arcColor = if (fraction < 0.2f) WarningAmber else primary
 
-    Box(contentAlignment = Alignment.Center) {
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.size(260.dp)) {
             val stroke = Stroke(width = 28f, cap = StrokeCap.Round)
             val inset = 28f
@@ -194,7 +308,7 @@ private fun ShrinkingTimer(fraction: Float, remainingSeconds: Int) {
 }
 
 @Composable
-private fun FinishedContent(onExit: () -> Unit, modifier: Modifier = Modifier) {
+private fun FinishedContent(onDone: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -214,14 +328,8 @@ private fun FinishedContent(onExit: () -> Unit, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onExit) {
+        Button(onClick = onDone) {
             Text(stringResource(R.string.back_to_routines))
         }
     }
-}
-
-private fun formatSeconds(total: Int): String {
-    val minutes = total / 60
-    val seconds = total % 60
-    return "%d:%02d".format(minutes, seconds)
 }
