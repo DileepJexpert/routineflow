@@ -35,6 +35,24 @@ data class RoutineStep(
     val position: Int
 )
 
+@Entity(
+    tableName = "routine_completions",
+    foreignKeys = [
+        ForeignKey(
+            entity = Routine::class,
+            parentColumns = ["id"],
+            childColumns = ["routineId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index("routineId")]
+)
+data class RoutineCompletion(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val routineId: Long,
+    val completedAt: Long
+)
+
 data class RoutineWithSteps(
     @Embedded val routine: Routine,
     @Relation(parentColumn = "id", entityColumn = "routineId")
