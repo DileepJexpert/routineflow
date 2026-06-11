@@ -14,15 +14,21 @@ object AppViewModelProvider {
 
     val Factory = viewModelFactory {
         initializer {
-            RoutineListViewModel(routineFlowApp().repository)
+            RoutineListViewModel(
+                repository = routineFlowApp().repository,
+                sessionManager = routineFlowApp().sessionManager
+            )
         }
         initializer {
-            RoutineBuilderViewModel(routineFlowApp().repository)
+            RoutineBuilderViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repository = routineFlowApp().repository
+            )
         }
         initializer {
             RoutinePlayerViewModel(
                 savedStateHandle = createSavedStateHandle(),
-                repository = routineFlowApp().repository
+                sessionManager = routineFlowApp().sessionManager
             )
         }
     }
