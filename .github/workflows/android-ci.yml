@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [routineflow-android, dosemate-android]
+        project: [routineflow-android, dosemate-android, panchang-android]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
